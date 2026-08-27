@@ -126,21 +126,23 @@ export const Footer = () => {
                   Gestionar cookies
                 </button>
               </li>
-              <li>
-                <a
-                  href="https://asdev.es"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-zinc-900"
-                >
-                  Diseño Web
-                </a>
-              </li>
             </ul>
           </nav>
-          <p className="text-sm text-center md:text-right text-zinc-600">
-            © {YEAR} The Box Castellón
-          </p>
+          <div className="text-sm text-center md:text-right text-zinc-600">
+            <p>© {YEAR} The Box Castellón</p>
+            <p className="mt-1">
+              Diseño y desarrollo web por{" "}
+              <a
+                href="https://asdev.es"
+                target="_blank"
+                rel="noopener"
+                title="AsDev — Diseño y desarrollo web en Castellón"
+                className="font-medium text-emerald-800 underline underline-offset-2 hover:text-emerald-900"
+              >
+                AsDev
+              </a>
+            </p>
+          </div>
         </div>
       </div>
 
