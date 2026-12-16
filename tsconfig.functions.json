@@ -24,6 +24,7 @@
   },
   "include": [
     "netlify/functions/cuestionario.ts",
+    "netlify/functions/cuestionario-resultados.ts",
     "src/cuestionario/compartido.ts"
   ]
 }
