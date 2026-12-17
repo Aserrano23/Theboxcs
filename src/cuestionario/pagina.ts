@@ -380,7 +380,9 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
   raiz.replaceChildren(
     el("section", { clase: CLASE_TARJETA }, [
       encabezado,
-      el("p", { clase: "mt-4 leading-relaxed text-zinc-700", texto: CABECERA.texto }),
+      ...CABECERA.parrafos.map((texto, indice) =>
+        el("p", { clase: (indice === 0 ? "mt-4" : "mt-3") + " leading-relaxed text-zinc-700", texto }),
+      ),
       formulario,
     ]),
   );

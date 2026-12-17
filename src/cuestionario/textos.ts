@@ -2,28 +2,30 @@
 import type { CampoTexto, Nivel } from "./compartido";
 
 export const CABECERA = {
-  titulo: "Tu opinión sobre este trimestre",
-  texto:
-    "Son 2 minutos. El cuestionario es anónimo: no te pedimos nombre ni email, y tu respuesta se guarda sola, sin fecha ni datos de tu dispositivo. Pablo verá las respuestas mezcladas y sin fecha.",
+  titulo: "Silverback: tu opinión sobre estos tres meses",
+  parrafos: [
+    "Cerramos la primera parte de la temporada y Pablo quiere saber qué te ha parecido el trabajo de estos meses. Tus respuestas le sirven para planificar los próximos tres.",
+    "Son 2 minutos y es anónimo: no te pedimos nombre ni email, y tu respuesta se guarda sola, sin fecha ni datos de tu dispositivo. Pablo verá las respuestas mezcladas y sin fecha.",
+  ],
 } as const;
 
 export const PREGUNTAS = {
   valoracion: {
-    enunciado: "Valoración general de la programación del trimestre",
+    enunciado: "¿Qué nota le pones a los entrenamientos de estos tres meses?",
     ayuda: "Toca un número del 1 al 5.",
     extremoMinimo: "Muy mejorable",
     extremoMaximo: "Excelente",
   },
   objetivos: {
-    enunciado: "¿Has notado que se ha trabajado?",
+    enunciado: "Estos son los objetivos que hemos trabajado. ¿Cuánto crees que has mejorado en cada uno?",
     ayuda: "Toca una opción en cada objetivo.",
     quitar: "Quitar respuesta",
   },
   textos: {
-    gustado: "¿Qué es lo que más te ha gustado?",
+    gustado: "¿Qué es lo que más te ha gustado de estos meses?",
     enFalta: "¿Qué has echado en falta?",
-    proximo: "¿Qué te gustaría trabajar el próximo trimestre?",
-    otros: "Cualquier otra cosa que quieras decir",
+    proximo: "¿Qué te gustaría trabajar más en los próximos tres meses?",
+    otros: "¿Algo más que quieras decirle a Pablo?",
   } satisfies Record<CampoTexto, string>,
 } as const;
 
