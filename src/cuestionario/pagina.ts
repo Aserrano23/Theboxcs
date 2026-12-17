@@ -21,54 +21,24 @@ import {
 } from "./compartido";
 import type { CampoTexto } from "./compartido";
 import { CABECERA, ESTADOS, ETIQUETAS, MENSAJES, NOMBRES_NIVEL, PREGUNTAS } from "./textos";
+import {
+  CLASE_BOTON_PRIMARIO,
+  CLASE_BOTON_SECUNDARIO,
+  CLASE_ENLACE,
+  CLASE_ERROR_CAMPO,
+  CLASE_LEYENDA,
+  CLASE_OPCION,
+  CLASE_TARJETA,
+  CLASE_TITULO,
+  el,
+  enfocarTitulo,
+  etiquetaOpcionalidad,
+} from "./ui";
 
 const RUTA_ENVIO = "/api/cuestionario";
 /** Ligada al trimestre: al cambiar ALMACEN_PRODUCCION, la marca anterior deja de contar. */
 const CLAVE_RESPONDIDO = `cuestionario:${ALMACEN_PRODUCCION}:respondido`;
 const TIEMPO_MAXIMO_ENVIO_MS = 20_000;
-
-// Clases de la web (botones rounded-xl font-semibold, emerald-700/800, zinc).
-const CLASE_TARJETA = "p-6 bg-white shadow-sm rounded-3xl md:p-8 ring-1 ring-zinc-200";
-const CLASE_TITULO =
-  "text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl focus:outline-none";
-const CLASE_BOTON_PRIMARIO =
-  "inline-flex items-center justify-center w-full px-6 py-3 text-base font-semibold text-white shadow cursor-pointer min-h-12 sm:w-auto rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2";
-const CLASE_BOTON_SECUNDARIO =
-  "inline-flex items-center justify-center px-6 py-3 text-base font-semibold min-h-12 rounded-xl text-emerald-800 ring-1 ring-emerald-300 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700";
-const CLASE_ENLACE =
-  "inline-flex items-center rounded min-h-11 font-medium text-emerald-800 underline underline-offset-2 hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700";
-const CLASE_OPCION =
-  "flex items-center justify-center w-full px-2 font-semibold cursor-pointer select-none min-h-12 rounded-xl ring-1 ring-zinc-300 text-zinc-800 hover:bg-emerald-50 peer-checked:bg-emerald-700 peer-checked:text-white peer-checked:ring-emerald-700 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-700 peer-focus-visible:ring-offset-2";
-const CLASE_LEYENDA = "text-lg font-semibold text-zinc-900";
-const CLASE_ERROR_CAMPO = "mt-2 text-sm font-semibold text-red-700";
-
-// --- DOM: solo textContent y setAttribute; nunca se inserta HTML ---
-
-interface OpcionesElemento {
-  clase?: string;
-  texto?: string;
-  atributos?: Record<string, string>;
-}
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  etiqueta: K,
-  opciones: OpcionesElemento = {},
-  hijos: Node[] = [],
-): HTMLElementTagNameMap[K] {
-  const nodo = document.createElement(etiqueta);
-  if (opciones.clase !== undefined) nodo.className = opciones.clase;
-  if (opciones.texto !== undefined) nodo.textContent = opciones.texto;
-  for (const [nombre, valor] of Object.entries(opciones.atributos ?? {})) {
-    nodo.setAttribute(nombre, valor);
-  }
-  nodo.append(...hijos);
-  return nodo;
-}
-
-/** El espacio va en el texto, no en un margen: sin sangria al saltar de linea y presente en el nombre accesible. */
-function etiquetaOpcionalidad(texto: string): HTMLSpanElement {
-  return el("span", { clase: "text-sm font-normal text-zinc-600", texto: ` (${texto})` });
-}
 
 // --- localStorage: siempre en try/catch; si falla, el envio funciona igual ---
 
@@ -137,16 +107,6 @@ async function enviarAlServidor(json: string): Promise<ResultadoEnvio> {
 }
 
 // --- Estados de la pagina ---
-
-/**
- * Cambio de pantalla: vuelve al principio para que el titulo quede entero por debajo
- * de la cabecera fija, venga de donde venga el desplazamiento, y lo enfoca sin
- * que el navegador vuelva a desplazar.
- */
-function enfocarTitulo(encabezado: HTMLElement): void {
-  window.scrollTo(0, 0);
-  encabezado.focus({ preventScroll: true });
-}
 
 function panelEstado(
   raiz: HTMLElement,
