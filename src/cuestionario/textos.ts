@@ -10,6 +10,7 @@ export const CABECERA = {
 export const PREGUNTAS = {
   valoracion: {
     enunciado: "Valoración general de la programación del trimestre",
+    ayuda: "Toca un número del 1 al 5.",
     extremoMinimo: "Muy mejorable",
     extremoMaximo: "Excelente",
   },
@@ -25,6 +26,12 @@ export const PREGUNTAS = {
     otros: "Cualquier otra cosa que quieras decir",
   } satisfies Record<CampoTexto, string>,
 } as const;
+
+/** Ayudas bajo el enunciado de las preguntas de texto que la tienen. */
+export const AYUDAS_TEXTO: Readonly<Partial<Record<CampoTexto, string>>> = {
+  proximo:
+    "Lo previsto: gimnásticos bajo fatiga, cargas más pesadas en halterofilia y más intensidad en los WODs.",
+};
 
 export const NOMBRES_NIVEL = {
   nada: "Nada",

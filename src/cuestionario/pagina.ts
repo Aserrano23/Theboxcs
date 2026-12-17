@@ -20,7 +20,7 @@ import {
   validarEntrada,
 } from "./compartido";
 import type { CampoTexto } from "./compartido";
-import { CABECERA, ESTADOS, ETIQUETAS, MENSAJES, NOMBRES_NIVEL, PREGUNTAS } from "./textos";
+import { AYUDAS_TEXTO, CABECERA, ESTADOS, ETIQUETAS, MENSAJES, NOMBRES_NIVEL, PREGUNTAS } from "./textos";
 import {
   CLASE_BOTON_PRIMARIO,
   CLASE_BOTON_SECUNDARIO,
@@ -173,6 +173,13 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
   const avisos = el("div", { clase: "empty:hidden", atributos: { role: "alert" } });
   const estado = el("p", { clase: "sr-only", atributos: { role: "status" } });
 
+  // Numero visible delante de cada enunciado: forma parte del nombre accesible del grupo.
+  let numeroPregunta = 0;
+  const numerar = (enunciado: string): string => {
+    numeroPregunta += 1;
+    return `${numeroPregunta}. ${enunciado}`;
+  };
+
   // 1. Valoracion (obligatoria)
   const errorValoracion = el("p", {
     clase: CLASE_ERROR_CAMPO,
@@ -216,11 +223,12 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
     el("span", { texto: `${VALORACION_MIN} · ${PREGUNTAS.valoracion.extremoMinimo}` }),
     el("span", { clase: "text-right", texto: `${VALORACION_MAX} · ${PREGUNTAS.valoracion.extremoMaximo}` }),
   ]);
-  const preguntaValoracion = el("fieldset", { clase: "min-w-0" }, [
+  const preguntaValoracion = el("fieldset", { clase: "min-w-0", atributos: { "aria-describedby": "ayuda-valoracion" } }, [
     el("legend", { clase: CLASE_LEYENDA }, [
-      document.createTextNode(PREGUNTAS.valoracion.enunciado),
+      document.createTextNode(numerar(PREGUNTAS.valoracion.enunciado)),
       etiquetaOpcionalidad(ETIQUETAS.obligatoria),
     ]),
+    el("p", { clase: "mt-1 text-sm text-zinc-600", texto: PREGUNTAS.valoracion.ayuda, atributos: { id: "ayuda-valoracion" } }),
     opcionesValoracion,
     extremos,
     errorValoracion,
@@ -293,7 +301,7 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
     preguntas.push(
       el("fieldset", { clase: "min-w-0", atributos: { "aria-describedby": "ayuda-objetivos" } }, [
         el("legend", { clase: CLASE_LEYENDA }, [
-          document.createTextNode(PREGUNTAS.objetivos.enunciado),
+          document.createTextNode(numerar(PREGUNTAS.objetivos.enunciado)),
           etiquetaOpcionalidad(todosOpcionales ? ETIQUETAS.opcional : ETIQUETAS.obligatoria),
         ]),
         el("p", { clase: "mt-1 text-sm text-zinc-600", texto: PREGUNTAS.objetivos.ayuda, atributos: { id: "ayuda-objetivos" } }),
@@ -308,6 +316,8 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
     const idArea = `texto-${campo}`;
     const idContador = `contador-${campo}`;
     const idError = `error-${campo}`;
+    const ayuda = AYUDAS_TEXTO[campo];
+    const idAyuda = `ayuda-${campo}`;
     const contador = el("p", { clase: "mt-1 text-sm text-right text-zinc-600", atributos: { id: idContador } });
     const area = el("textarea", {
       clase:
@@ -316,7 +326,7 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
         id: idArea,
         rows: "4",
         maxlength: String(MAX_CARACTERES_TEXTO),
-        "aria-describedby": `${idContador} ${idError}`,
+        "aria-describedby": ayuda === undefined ? `${idContador} ${idError}` : `${idAyuda} ${idContador} ${idError}`,
       },
     });
     const actualizarContador = (): void => {
@@ -329,9 +339,10 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
     preguntas.push(
       el("fieldset", { clase: "min-w-0" }, [
         el("legend", { clase: CLASE_LEYENDA }, [
-          document.createTextNode(PREGUNTAS.textos[campo]),
+          document.createTextNode(numerar(PREGUNTAS.textos[campo])),
           etiquetaOpcionalidad(ETIQUETAS.opcional),
         ]),
+        ...(ayuda === undefined ? [] : [el("p", { clase: "mt-1 text-sm text-zinc-600", texto: ayuda, atributos: { id: idAyuda } })]),
         el("label", { clase: "sr-only", texto: ETIQUETAS.tuRespuesta, atributos: { for: idArea } }),
         area,
         contador,
