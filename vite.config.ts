@@ -10,42 +10,47 @@ const definiciones = {
   __CUESTIONARIO_CERRADO__: JSON.stringify(process.env.CUESTIONARIO_CERRADO === "true"),
 };
 
-// La pagina /cuestionario/ se construye en una pasada aparte, al terminar la de la
-// web: asi no comparte chunks con ella y la salida de la web no cambia.
-function paginaCuestionario(): Plugin {
+// Paginas que se construyen aparte, al terminar la pasada de la web. Cada una en su
+// propia pasada: no comparten chunks ni con la web ni entre si, asi que anadir una
+// no cambia la salida de las demas.
+const PAGINAS_APARTE: Readonly<Record<string, string>> = {
+  cuestionario: "./cuestionario/index.html",
+};
+
+function paginasAparte(): Plugin {
   let raiz = "";
   let salida = "";
   return {
-    name: "theboxcs:pagina-cuestionario",
+    name: "theboxcs:paginas-aparte",
     apply: "build",
     configResolved(config) {
       raiz = config.root;
       salida = config.build.outDir;
     },
     async closeBundle() {
-      await build({
-        configFile: false,
-        root: raiz,
-        publicDir: false,
-        logLevel: "warn",
-        plugins: [tailwindcss()],
-        define: definiciones,
-        build: {
-          outDir: salida,
-          emptyOutDir: false,
-          copyPublicDir: false,
-          rollupOptions: {
-            input: {
-              cuestionario: fileURLToPath(new URL("./cuestionario/index.html", import.meta.url)),
+      for (const [nombre, ruta] of Object.entries(PAGINAS_APARTE)) {
+        await build({
+          configFile: false,
+          root: raiz,
+          publicDir: false,
+          logLevel: "warn",
+          plugins: [tailwindcss()],
+          define: definiciones,
+          build: {
+            outDir: salida,
+            emptyOutDir: false,
+            copyPublicDir: false,
+            rollupOptions: {
+              input: { [nombre]: fileURLToPath(new URL(ruta, import.meta.url)) },
             },
           },
-        },
-      });
+        });
+      }
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), paginaCuestionario()],
+  plugins: [react(), tailwindcss(), paginasAparte()],
   define: definiciones,
 })
