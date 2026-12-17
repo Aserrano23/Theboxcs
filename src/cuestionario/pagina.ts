@@ -230,6 +230,10 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
   const gruposObjetivo: GrupoObjetivo[] = [];
   const preguntas: HTMLElement[] = [preguntaValoracion];
   if (OBJETIVOS.length > 0) {
+    // La etiqueta por objetivo solo aporta algo cuando conviven opcionales y obligatorios;
+    // si no, basta la de la pregunta.
+    const todosOpcionales = OBJETIVOS.every((o) => esObjetivoOpcional(o));
+    const hayMezcla = !todosOpcionales && OBJETIVOS.some((o) => esObjetivoOpcional(o));
     const subgrupos: HTMLElement[] = [];
     OBJETIVOS.forEach((objetivo, indice) => {
       const opcional = esObjetivoOpcional(objetivo);
@@ -277,7 +281,7 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
           el("fieldset", { clase: "min-w-0" }, [
             el("legend", { clase: "font-semibold text-zinc-800" }, [
               document.createTextNode(objetivo),
-              etiquetaOpcionalidad(opcional ? ETIQUETAS.opcional : ETIQUETAS.obligatorio),
+              ...(hayMezcla ? [etiquetaOpcionalidad(opcional ? ETIQUETAS.opcional : ETIQUETAS.obligatorio)] : []),
             ]),
             opciones,
             ...controles,
@@ -290,7 +294,7 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
       el("fieldset", { clase: "min-w-0", atributos: { "aria-describedby": "ayuda-objetivos" } }, [
         el("legend", { clase: CLASE_LEYENDA }, [
           document.createTextNode(PREGUNTAS.objetivos.enunciado),
-          etiquetaOpcionalidad(ETIQUETAS.obligatoria),
+          etiquetaOpcionalidad(todosOpcionales ? ETIQUETAS.opcional : ETIQUETAS.obligatoria),
         ]),
         el("p", { clase: "mt-1 text-sm text-zinc-600", texto: PREGUNTAS.objetivos.ayuda, atributos: { id: "ayuda-objetivos" } }),
         ...subgrupos,
