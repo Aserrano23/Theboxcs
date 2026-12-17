@@ -2,8 +2,14 @@
 // Lo importan la funcion netlify/functions/cuestionario.ts y, en el bloque C,
 // la pagina. Debe seguir siendo puro: sin DOM, sin APIs de Node y sin dependencias.
 
-/** Objetivos del trimestre. Hoy vacia; la rellena Adrian. */
-export const OBJETIVOS: readonly string[] = [];
+/** Objetivos del trimestre 2026 T4, con el texto literal aprobado. */
+export const OBJETIVOS: readonly string[] = [
+  "Trabajar las posiciones de halterofilia sin fatiga: RMs o, al menos, la sensación de mover los pesos anteriores",
+  "Eficiencia en el CTB o butterfly (los que estabais empezando)",
+  "Tiradas largas de TTB",
+  "Mejorar el 5RM en básicos",
+  "Tiradas largas de carrera en zona 2/3",
+];
 
 export const NIVELES = ["poco", "bastante", "mucho"] as const;
 export type Nivel = (typeof NIVELES)[number];
