@@ -1,7 +1,20 @@
-// Textos visibles del panel de resultados. Los enunciados de las preguntas, los
-// extremos de la valoracion y los nombres de los niveles salen de ../textos.ts.
+// Textos visibles del panel de resultados. Los extremos de la valoracion y los nombres
+// de los niveles salen de ../textos.ts y los objetivos de ../compartido.ts. Los titulos
+// de seccion son propios del panel: los enunciados se dirigen al atleta, no a Pablo.
+import type { CampoTexto } from "../compartido";
+
 export const PANEL = {
   titulo: "Resultados del cuestionario",
+  secciones: {
+    valoracion: "Nota de los entrenamientos",
+    objetivos: "Mejora en cada objetivo",
+    textos: {
+      gustado: "Lo que más ha gustado",
+      enFalta: "Lo que se ha echado en falta",
+      proximo: "Lo que quieren trabajar más",
+      otros: "Otros comentarios",
+    } satisfies Record<CampoTexto, string>,
+  },
   acceso: {
     texto: "Escribe el código de acceso para ver las respuestas.",
     etiquetaCodigo: "Código de acceso",

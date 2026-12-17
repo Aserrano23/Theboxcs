@@ -189,7 +189,7 @@ function seccionValoracion(resumen: ResumenPanel): HTMLElement {
     filas.append(filaBarra(etiqueta, reparto[String(valor)] ?? 0, resumen.total));
   }
   return tarjeta([
-    el("h2", { clase: CLASE_SECCION, texto: PREGUNTAS.valoracion.enunciado }),
+    el("h2", { clase: CLASE_SECCION, texto: PANEL.secciones.valoracion }),
     el("p", { clase: "mt-3 text-zinc-700" }, [
       document.createTextNode(PANEL.resultados.media + ": "),
       el("strong", {
@@ -224,7 +224,7 @@ function seccionObjetivos(resumen: ResumenPanel): HTMLElement {
     if (filas.childElementCount > 0) hijos.push(filas);
     return el("div", { clase: CLASE_SUBSECCION }, hijos);
   });
-  return tarjeta([el("h2", { clase: CLASE_SECCION, texto: PREGUNTAS.objetivos.enunciado }), ...bloques]);
+  return tarjeta([el("h2", { clase: CLASE_SECCION, texto: PANEL.secciones.objetivos }), ...bloques]);
 }
 
 function seccionTextos(resumen: ResumenPanel): HTMLElement {
@@ -241,7 +241,7 @@ function seccionTextos(resumen: ResumenPanel): HTMLElement {
           ));
     return el("div", { clase: CLASE_SUBSECCION }, [
       el("h3", { clase: "font-semibold text-zinc-800" }, [
-        document.createTextNode(PREGUNTAS.textos[campo]),
+        document.createTextNode(PANEL.secciones.textos[campo]),
         el("span", { clase: "text-sm font-normal text-zinc-600", texto: " (" + lista.length + ")" }),
       ]),
       contenido,
