@@ -88,11 +88,11 @@ const CLAVES_PERMITIDAS: ReadonlySet<string> = new Set<string>([
   CAMPO_TRAMPA,
 ]);
 
-function esObjetoPlano(valor: unknown): valor is Record<string, unknown> {
+export function esObjetoPlano(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
 
-function esNivel(valor: unknown): valor is Nivel {
+export function esNivel(valor: unknown): valor is Nivel {
   return typeof valor === "string" && (NIVELES as readonly string[]).includes(valor);
 }
 

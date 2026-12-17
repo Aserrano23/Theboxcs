@@ -25,6 +25,8 @@
   "include": [
     "netlify/functions/cuestionario.ts",
     "netlify/functions/cuestionario-resultados.ts",
+    "netlify/lib/acceso.ts",
+    "netlify/lib/almacen-cuestionario.ts",
     "src/cuestionario/compartido.ts"
   ]
 }
