@@ -1,0 +1,7 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../../cuestionario";
+
+@theme {
+  --font-montserrat: "Montserrat", sans-serif;
+}

@@ -1,0 +1,72 @@
+// Textos visibles del cuestionario. Se pueden editar sin tocar la logica.
+import type { CampoTexto, Nivel } from "./compartido";
+
+export const CABECERA = {
+  titulo: "Tu opinión sobre este trimestre",
+  texto:
+    "Son 2 minutos. El cuestionario es anónimo: no te pedimos nombre ni email, y tu respuesta se guarda sola, sin fecha ni datos de tu dispositivo. Pablo recibirá todas las respuestas juntas y mezcladas cuando se cierre.",
+} as const;
+
+export const PREGUNTAS = {
+  valoracion: {
+    enunciado: "Valoración general de la programación del trimestre",
+    extremoMinimo: "Muy mejorable",
+    extremoMaximo: "Excelente",
+  },
+  objetivos: {
+    enunciado: "¿Has notado que se ha trabajado?",
+    ayuda: "Responde solo los que quieras.",
+    quitar: "Quitar respuesta",
+  },
+  textos: {
+    gustado: "¿Qué es lo que más te ha gustado?",
+    enFalta: "¿Qué has echado en falta?",
+    proximo: "¿Qué te gustaría trabajar el próximo trimestre?",
+    otros: "Cualquier otra cosa que quieras decir",
+  } satisfies Record<CampoTexto, string>,
+} as const;
+
+export const NOMBRES_NIVEL = {
+  poco: "Poco",
+  bastante: "Bastante",
+  mucho: "Mucho",
+} as const satisfies Record<Nivel, string>;
+
+export const ETIQUETAS = {
+  obligatoria: "Obligatoria",
+  opcional: "Opcional",
+  tuRespuesta: "Tu respuesta",
+  caracteres: "caracteres",
+  enviar: "Enviar respuesta",
+  enviando: "Enviando…",
+  reintentar: "Reintentar",
+  volverWeb: "Volver a la web",
+  campoTrampa: "No rellenes este campo",
+} as const;
+
+export const MENSAJES = {
+  faltaValoracion: "Elige una valoración del 1 al 5 antes de enviar.",
+  objetivosNoValidos: "Revisa las respuestas sobre los objetivos.",
+  textoNoValido: "Revisa este texto: es demasiado largo.",
+  demasiadoLargo: "Tus respuestas son demasiado largas en total. Acorta alguna y vuelve a intentarlo.",
+  limite: "Ahora mismo hay muchas respuestas a la vez. Inténtalo de nuevo en un minuto; lo que has escrito sigue aquí.",
+  red: "No hemos podido enviar tu respuesta. Revisa tu conexión y vuelve a intentarlo; lo que has escrito sigue aquí.",
+  generico: "No hemos podido enviar tu respuesta. Vuelve a intentarlo; si sigue fallando, avisa en el box. Lo que has escrito sigue aquí.",
+  enviandoEstado: "Enviando tu respuesta…",
+} as const;
+
+export const ESTADOS = {
+  gracias: {
+    titulo: "¡Gracias por tu respuesta!",
+    texto: "Se ha guardado de forma anónima. Pablo la leerá junto con las demás cuando se cierre el cuestionario.",
+  },
+  yaRespondido: {
+    titulo: "Ya has respondido, ¡gracias!",
+    texto: "Tu respuesta de este trimestre ya está guardada.",
+    otraVez: "¿Otra persona usa este dispositivo? Responder otra vez",
+  },
+  cerrado: {
+    titulo: "El cuestionario está cerrado",
+    texto: "Ya no se admiten respuestas para este trimestre. ¡Gracias por tu interés!",
+  },
+} as const;
