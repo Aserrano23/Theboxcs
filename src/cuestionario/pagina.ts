@@ -16,6 +16,7 @@ import {
   OBJETIVOS,
   VALORACION_MAX,
   VALORACION_MIN,
+  esObjetivoOpcional,
   validarEntrada,
 } from "./compartido";
 import type { CampoTexto } from "./compartido";
@@ -193,6 +194,7 @@ function mostrarYaRespondido(raiz: HTMLElement, enfocar: boolean): void {
 interface GrupoObjetivo {
   objetivo: string;
   radios: HTMLInputElement[];
+  error: HTMLParagraphElement;
 }
 
 interface CampoTextoUi {
@@ -269,13 +271,21 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
   if (OBJETIVOS.length > 0) {
     const subgrupos: HTMLElement[] = [];
     OBJETIVOS.forEach((objetivo, indice) => {
+      const opcional = esObjetivoOpcional(objetivo);
+      const idError = `error-objetivo-${indice}`;
+      const error = el("p", { clase: CLASE_ERROR_CAMPO, atributos: { id: idError, hidden: "" } });
       const radios: HTMLInputElement[] = [];
       const opciones = el("div", { clase: "grid grid-cols-3 gap-2 mt-3 sm:gap-3" });
       for (const nivel of NIVELES) {
         const id = `objetivo-${indice}-${nivel}`;
         const radio = el("input", {
           clase: "peer sr-only",
-          atributos: { type: "radio", name: `objetivo-${indice}`, id, value: nivel },
+          atributos: { type: "radio", name: `objetivo-${indice}`, id, value: nivel, "aria-describedby": idError },
+        });
+        if (!opcional) radio.setAttribute("required", "");
+        radio.addEventListener("change", () => {
+          error.hidden = true;
+          for (const r of radios) r.removeAttribute("aria-invalid");
         });
         radios.push(radio);
         opciones.append(
@@ -285,22 +295,31 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
           ]),
         );
       }
-      const quitar = el("button", {
-        clase: `${CLASE_ENLACE} mt-1 text-sm`,
-        texto: PREGUNTAS.objetivos.quitar,
-        atributos: { type: "button", "aria-label": `${PREGUNTAS.objetivos.quitar}: ${objetivo}` },
-      });
-      quitar.addEventListener("click", () => {
-        for (const r of radios) r.checked = false;
-      });
-      gruposObjetivo.push({ objetivo, radios });
+      // "Quitar respuesta" solo en los opcionales: un obligatorio no se puede dejar vacio.
+      const controles: Node[] = [];
+      if (opcional) {
+        const quitar = el("button", {
+          clase: `${CLASE_ENLACE} mt-1 text-sm`,
+          texto: PREGUNTAS.objetivos.quitar,
+          atributos: { type: "button", "aria-label": `${PREGUNTAS.objetivos.quitar}: ${objetivo}` },
+        });
+        quitar.addEventListener("click", () => {
+          for (const r of radios) r.checked = false;
+        });
+        controles.push(quitar);
+      }
+      gruposObjetivo.push({ objetivo, radios, error });
       // El separador va en un contenedor: en el propio fieldset, el borde se partiria por la leyenda.
       subgrupos.push(
         el("div", { clase: "pt-4 mt-4 border-t border-zinc-200" }, [
           el("fieldset", { clase: "min-w-0" }, [
-            el("legend", { clase: "font-semibold text-zinc-800", texto: objetivo }),
+            el("legend", { clase: "font-semibold text-zinc-800" }, [
+              document.createTextNode(objetivo),
+              etiquetaOpcionalidad(opcional ? ETIQUETAS.opcional : ETIQUETAS.obligatorio),
+            ]),
             opciones,
-            quitar,
+            ...controles,
+            error,
           ]),
         ]),
       );
@@ -309,7 +328,7 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
       el("fieldset", { clase: "min-w-0", atributos: { "aria-describedby": "ayuda-objetivos" } }, [
         el("legend", { clase: CLASE_LEYENDA }, [
           document.createTextNode(PREGUNTAS.objetivos.enunciado),
-          etiquetaOpcionalidad(ETIQUETAS.opcional),
+          etiquetaOpcionalidad(ETIQUETAS.obligatoria),
         ]),
         el("p", { clase: "mt-1 text-sm text-zinc-600", texto: PREGUNTAS.objetivos.ayuda, atributos: { id: "ayuda-objetivos" } }),
         ...subgrupos,
@@ -394,6 +413,10 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
     avisos.replaceChildren();
     errorValoracion.hidden = true;
     for (const r of radiosValoracion) r.removeAttribute("aria-invalid");
+    for (const { radios, error } of gruposObjetivo) {
+      error.hidden = true;
+      for (const r of radios) r.removeAttribute("aria-invalid");
+    }
     for (const { area, error } of camposTexto.values()) {
       error.hidden = true;
       area.removeAttribute("aria-invalid");
@@ -414,13 +437,22 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
     avisos.replaceChildren(el("div", { clase: "p-4 text-red-800 rounded-xl bg-red-50 ring-1 ring-red-200" }, hijos));
   }
 
-  function senalarCampo(campo: string): void {
+  function senalarCampo(campo: string, objetivoQueFalta: string | undefined): void {
     if (campo === "valoracion") {
       errorValoracion.textContent = MENSAJES.faltaValoracion;
       errorValoracion.hidden = false;
       for (const r of radiosValoracion) r.setAttribute("aria-invalid", "true");
       mostrarAviso(MENSAJES.faltaValoracion, null);
       radiosValoracion[0]?.focus();
+      return;
+    }
+    const grupo = gruposObjetivo.find((g) => g.objetivo === objetivoQueFalta);
+    if (campo === "objetivos" && grupo !== undefined) {
+      grupo.error.textContent = MENSAJES.faltaObjetivo;
+      grupo.error.hidden = false;
+      for (const r of grupo.radios) r.setAttribute("aria-invalid", "true");
+      mostrarAviso(MENSAJES.faltaObjetivo, null);
+      grupo.radios[0]?.focus();
       return;
     }
     if (campo === "objetivos") {
@@ -467,7 +499,7 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
           void enviar();
         });
       } else {
-        senalarCampo(validacion.campo);
+        senalarCampo(validacion.campo, validacion.objetivoQueFalta);
       }
       return;
     }

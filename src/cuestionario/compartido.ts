@@ -2,14 +2,36 @@
 // Lo importan la funcion netlify/functions/cuestionario.ts y, en el bloque C,
 // la pagina. Debe seguir siendo puro: sin DOM, sin APIs de Node y sin dependencias.
 
-/** Objetivos del trimestre 2026 T4, con el texto literal aprobado. */
-export const OBJETIVOS: readonly string[] = [
-  "Trabajar las posiciones de halterofilia sin fatiga: RMs o, al menos, la sensación de mover los pesos anteriores",
-  "Eficiencia en el CTB o butterfly (los que estabais empezando)",
-  "Tiradas largas de TTB",
-  "Mejorar el 5RM en básicos",
-  "Tiradas largas de carrera en zona 2/3",
+interface DefinicionObjetivo {
+  /** Texto literal aprobado: es la clave con la que se guarda la respuesta. */
+  readonly texto: string;
+  /** true: se puede dejar sin responder. false: obligatorio. */
+  readonly opcional: boolean;
+}
+
+/** Objetivos del trimestre 2026 T4. Unico sitio donde se decide cuales son opcionales. */
+const DEFINICION_OBJETIVOS: readonly DefinicionObjetivo[] = [
+  {
+    texto:
+      "Trabajar las posiciones de halterofilia sin fatiga: RMs o, al menos, la sensación de mover los pesos anteriores",
+    opcional: true,
+  },
+  { texto: "Eficiencia en el CTB o butterfly (los que estabais empezando)", opcional: false },
+  { texto: "Tiradas largas de TTB", opcional: false },
+  { texto: "Mejorar el 5RM en básicos", opcional: false },
+  { texto: "Tiradas largas de carrera en zona 2/3", opcional: false },
 ];
+
+/** Textos de los objetivos, en orden. */
+export const OBJETIVOS: readonly string[] = DEFINICION_OBJETIVOS.map((d) => d.texto);
+
+const OBJETIVOS_OPCIONALES: ReadonlySet<string> = new Set<string>(
+  DEFINICION_OBJETIVOS.filter((d) => d.opcional).map((d) => d.texto),
+);
+
+export function esObjetivoOpcional(objetivo: string): boolean {
+  return OBJETIVOS_OPCIONALES.has(objetivo);
+}
 
 export const NIVELES = ["poco", "bastante", "mucho"] as const;
 export type Nivel = (typeof NIVELES)[number];
@@ -51,7 +73,13 @@ export interface RespuestaCuestionario {
 export type ResultadoValidacion =
   | { ok: true; respuesta: RespuestaCuestionario }
   | { ok: false; motivo: "trampa" }
-  | { ok: false; motivo: "invalido"; campo: string };
+  | {
+      ok: false;
+      motivo: "invalido";
+      campo: string;
+      /** Solo cuando falta un objetivo obligatorio: el primero que falta, en el orden de OBJETIVOS. */
+      objetivoQueFalta?: string;
+    };
 
 const CLAVES_PERMITIDAS: ReadonlySet<string> = new Set<string>([
   "valoracion",
@@ -70,6 +98,10 @@ function esNivel(valor: unknown): valor is Nivel {
 
 function invalido(campo: string): ResultadoValidacion {
   return { ok: false, motivo: "invalido", campo };
+}
+
+function faltaObjetivo(objetivo: string): ResultadoValidacion {
+  return { ok: false, motivo: "invalido", campo: "objetivos", objetivoQueFalta: objetivo };
 }
 
 /** Texto opcional: ausente equivale a "". Devuelve null si no es valido. */
@@ -107,21 +139,23 @@ export function validarEntrada(entrada: unknown): ResultadoValidacion {
     return invalido("valoracion");
   }
 
-  // Objetivos: opcional; solo claves de OBJETIVOS y valores de NIVELES.
+  // Objetivos: solo claves de OBJETIVOS y valores de NIVELES. Los obligatorios deben venir
+  // todos; los opcionales pueden faltar. Sin la clave "objetivos" equivale a {}.
   const pares: [string, Nivel][] = [];
-  if (Object.hasOwn(entrada, "objetivos")) {
-    const objetivosEntrada = entrada["objetivos"];
-    if (!esObjetoPlano(objetivosEntrada)) return invalido("objetivos");
-    for (const clave of Object.keys(objetivosEntrada)) {
-      if (!OBJETIVOS.includes(clave)) return invalido("objetivos");
+  const objetivosEntrada = Object.hasOwn(entrada, "objetivos") ? entrada["objetivos"] : {};
+  if (!esObjetoPlano(objetivosEntrada)) return invalido("objetivos");
+  for (const clave of Object.keys(objetivosEntrada)) {
+    if (!OBJETIVOS.includes(clave)) return invalido("objetivos");
+  }
+  // Se recorre OBJETIVOS para guardar siempre en el mismo orden y senalar el primero que falte.
+  for (const objetivo of OBJETIVOS) {
+    if (!Object.hasOwn(objetivosEntrada, objetivo)) {
+      if (esObjetivoOpcional(objetivo)) continue;
+      return faltaObjetivo(objetivo);
     }
-    // Se recorre OBJETIVOS para guardar siempre en el mismo orden.
-    for (const objetivo of OBJETIVOS) {
-      if (!Object.hasOwn(objetivosEntrada, objetivo)) continue;
-      const nivel = objetivosEntrada[objetivo];
-      if (!esNivel(nivel)) return invalido("objetivos");
-      pares.push([objetivo, nivel]);
-    }
+    const nivel = objetivosEntrada[objetivo];
+    if (!esNivel(nivel)) return invalido("objetivos");
+    pares.push([objetivo, nivel]);
   }
 
   const gustado = leerTexto(entrada, "gustado");

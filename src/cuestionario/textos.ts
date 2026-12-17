@@ -15,7 +15,7 @@ export const PREGUNTAS = {
   },
   objetivos: {
     enunciado: "¿Has notado que se ha trabajado?",
-    ayuda: "Responde solo los que quieras.",
+    ayuda: "El primero es opcional; los demás son obligatorios.",
     quitar: "Quitar respuesta",
   },
   textos: {
@@ -34,6 +34,7 @@ export const NOMBRES_NIVEL = {
 
 export const ETIQUETAS = {
   obligatoria: "Obligatoria",
+  obligatorio: "Obligatorio",
   opcional: "Opcional",
   tuRespuesta: "Tu respuesta",
   caracteres: "caracteres",
@@ -47,6 +48,7 @@ export const ETIQUETAS = {
 export const MENSAJES = {
   faltaValoracion: "Elige una valoración del 1 al 5 antes de enviar.",
   objetivosNoValidos: "Revisa las respuestas sobre los objetivos.",
+  faltaObjetivo: "Te falta responder a este objetivo.",
   textoNoValido: "Revisa este texto: es demasiado largo.",
   demasiadoLargo: "Tus respuestas son demasiado largas en total. Acorta alguna y vuelve a intentarlo.",
   limite: "Ahora mismo hay muchas respuestas a la vez. Inténtalo de nuevo en un minuto; lo que has escrito sigue aquí.",
