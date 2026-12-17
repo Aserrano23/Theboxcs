@@ -383,6 +383,8 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
       ...CABECERA.parrafos.map((texto, indice) =>
         el("p", { clase: (indice === 0 ? "mt-4" : "mt-3") + " leading-relaxed text-zinc-700", texto }),
       ),
+      // Firma del texto de cabecera: discreta, alineada con los parrafos.
+      el("p", { clase: "mt-3 font-medium text-zinc-600", texto: CABECERA.firma }),
       formulario,
     ]),
   );

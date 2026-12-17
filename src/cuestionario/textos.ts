@@ -4,9 +4,10 @@ import type { CampoTexto, Nivel } from "./compartido";
 export const CABECERA = {
   titulo: "Silverback: tu opinión sobre estos tres meses",
   parrafos: [
-    "Cerramos la primera parte de la temporada y Pablo quiere saber qué te ha parecido el trabajo de estos meses. Tus respuestas le sirven para planificar los próximos tres.",
-    "Son 2 minutos y es anónimo: no te pedimos nombre ni email, y tu respuesta se guarda sola, sin fecha ni datos de tu dispositivo. Pablo verá las respuestas mezcladas y sin fecha.",
+    "Cerramos la primera parte de la temporada y quiero saber qué te ha parecido el trabajo de estos meses. Tus respuestas me sirven para planificar los próximos tres.",
+    "Son 2 minutos y es anónimo: no te pido nombre ni email, y tu respuesta se guarda sola, sin fecha ni datos de tu dispositivo. Veré las respuestas mezcladas y sin fecha, así que no sabré quién ha escrito cada una.",
   ],
+  firma: "Pablo",
 } as const;
 
 export const PREGUNTAS = {
@@ -25,14 +26,14 @@ export const PREGUNTAS = {
     gustado: "¿Qué es lo que más te ha gustado de estos meses?",
     enFalta: "¿Qué has echado en falta?",
     proximo: "¿Qué te gustaría trabajar más en los próximos tres meses?",
-    otros: "¿Algo más que quieras decirle a Pablo?",
+    otros: "¿Algo más que quieras decirme?",
   } satisfies Record<CampoTexto, string>,
 } as const;
 
 /** Ayudas bajo el enunciado de las preguntas de texto que la tienen. */
 export const AYUDAS_TEXTO: Readonly<Partial<Record<CampoTexto, string>>> = {
   proximo:
-    "Lo previsto: gimnásticos bajo fatiga, cargas más pesadas en halterofilia y más intensidad en los WODs.",
+    "Lo que tengo previsto: gimnásticos bajo fatiga, cargas más pesadas en halterofilia y más intensidad en los WODs.",
 };
 
 export const NOMBRES_NIVEL = {
@@ -63,14 +64,14 @@ export const MENSAJES = {
   demasiadoLargo: "Tus respuestas son demasiado largas en total. Acorta alguna y vuelve a intentarlo.",
   limite: "Ahora mismo hay muchas respuestas a la vez. Inténtalo de nuevo en un minuto; lo que has escrito sigue aquí.",
   red: "No hemos podido enviar tu respuesta. Revisa tu conexión y vuelve a intentarlo; lo que has escrito sigue aquí.",
-  generico: "No hemos podido enviar tu respuesta. Vuelve a intentarlo; si sigue fallando, avisa en el box. Lo que has escrito sigue aquí.",
+  generico: "No hemos podido enviar tu respuesta. Vuelve a intentarlo; si sigue fallando, dímelo. Lo que has escrito sigue aquí.",
   enviandoEstado: "Enviando tu respuesta…",
 } as const;
 
 export const ESTADOS = {
   gracias: {
     titulo: "¡Gracias por tu respuesta!",
-    texto: "Se ha guardado de forma anónima. Pablo la verá mezclada con las demás, sin fecha.",
+    texto: "Se ha guardado de forma anónima. La veré mezclada con las demás, sin fecha.",
   },
   yaRespondido: {
     titulo: "Ya has respondido, ¡gracias!",
