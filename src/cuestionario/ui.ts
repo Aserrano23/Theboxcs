@@ -51,3 +51,13 @@ export function enfocarTitulo(encabezado: HTMLElement): void {
   window.scrollTo(0, 0);
   encabezado.focus({ preventScroll: true });
 }
+
+/**
+ * Tras una peticion fallida: al desactivarse durante la espera, el boton pierde el foco
+ * y este cae en body. Solo en ese caso vuelve al boton; si la persona ya lo habia
+ * movido a otro sitio, no se toca. Va antes de mostrar el aviso, que es role="alert".
+ */
+export function recuperarFoco(control: HTMLElement): void {
+  const activo = document.activeElement;
+  if (activo === null || activo === document.body) control.focus();
+}

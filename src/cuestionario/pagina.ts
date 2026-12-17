@@ -33,6 +33,7 @@ import {
   el,
   enfocarTitulo,
   etiquetaOpcionalidad,
+  recuperarFoco,
 } from "./ui";
 
 const RUTA_ENVIO = "/api/cuestionario";
@@ -490,12 +491,15 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
         mostrarCerrado(raiz, true);
         return;
       case "limite":
+        recuperarFoco(boton);
         mostrarAviso(MENSAJES.limite, null);
         return;
       case "reintentable":
+        recuperarFoco(boton);
         mostrarAviso(MENSAJES.red, () => void enviar());
         return;
       case "otro":
+        recuperarFoco(boton);
         mostrarAviso(MENSAJES.generico, null);
         return;
     }
