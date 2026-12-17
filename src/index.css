@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
+/* La pagina del cuestionario tiene su propia hoja (src/cuestionario/pagina.css). */
+@source not "./cuestionario";
+@source not "../cuestionario";
 
 @theme {
   --font-montserrat: 'Montserrat', 'sans-serif';
