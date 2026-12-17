@@ -11,6 +11,7 @@
     "netlify:dev": "netlify dev"
   },
   "dependencies": {
+    "@fontsource/montserrat": "5.3.1",
     "@netlify/blobs": "11.1.13",
     "@netlify/functions": "^4.3.0",
     "react": "^19.1.1",
