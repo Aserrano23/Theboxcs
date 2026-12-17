@@ -1,0 +1,8 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../ui.ts";
+@source "../../../cuestionario/resultados";
+
+@theme {
+  --font-montserrat: "Montserrat", sans-serif;
+}

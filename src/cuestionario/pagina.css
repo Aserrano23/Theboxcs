@@ -1,6 +1,9 @@
 @import "tailwindcss" source(none);
 @source "./";
 @source "../../cuestionario";
+/* El panel de resultados tiene su propia hoja (panel/panel.css). */
+@source not "./panel";
+@source not "../../cuestionario/resultados";
 
 @theme {
   --font-montserrat: "Montserrat", sans-serif;

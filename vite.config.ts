@@ -15,6 +15,7 @@ const definiciones = {
 // no cambia la salida de las demas.
 const PAGINAS_APARTE: Readonly<Record<string, string>> = {
   cuestionario: "./cuestionario/index.html",
+  resultados: "./cuestionario/resultados/index.html",
 };
 
 function paginasAparte(): Plugin {
