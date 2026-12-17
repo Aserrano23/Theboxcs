@@ -4,7 +4,7 @@ import type { CampoTexto, Nivel } from "./compartido";
 export const CABECERA = {
   titulo: "Tu opinión sobre este trimestre",
   texto:
-    "Son 2 minutos. El cuestionario es anónimo: no te pedimos nombre ni email, y tu respuesta se guarda sola, sin fecha ni datos de tu dispositivo. Pablo recibirá todas las respuestas juntas y mezcladas cuando se cierre.",
+    "Son 2 minutos. El cuestionario es anónimo: no te pedimos nombre ni email, y tu respuesta se guarda sola, sin fecha ni datos de tu dispositivo. Pablo verá las respuestas mezcladas y sin fecha.",
 } as const;
 
 export const PREGUNTAS = {
@@ -58,7 +58,7 @@ export const MENSAJES = {
 export const ESTADOS = {
   gracias: {
     titulo: "¡Gracias por tu respuesta!",
-    texto: "Se ha guardado de forma anónima. Pablo la leerá junto con las demás cuando se cierre el cuestionario.",
+    texto: "Se ha guardado de forma anónima. Pablo la verá mezclada con las demás, sin fecha.",
   },
   yaRespondido: {
     titulo: "Ya has respondido, ¡gracias!",
