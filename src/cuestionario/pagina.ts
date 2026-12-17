@@ -236,7 +236,8 @@ function mostrarFormulario(raiz: HTMLElement, enfocar: boolean): void {
       const idError = `error-objetivo-${indice}`;
       const error = el("p", { clase: CLASE_ERROR_CAMPO, atributos: { id: idError, hidden: "" } });
       const radios: HTMLInputElement[] = [];
-      const opciones = el("div", { clase: "grid grid-cols-3 gap-2 mt-3 sm:gap-3" });
+      // Cuatro opciones: dos filas de dos en pantallas estrechas, una fila de cuatro desde sm.
+      const opciones = el("div", { clase: "grid grid-cols-2 gap-2 mt-3 sm:grid-cols-4 sm:gap-3" });
       for (const nivel of NIVELES) {
         const id = `objetivo-${indice}-${nivel}`;
         const radio = el("input", {

@@ -27,6 +27,7 @@ export const PREGUNTAS = {
 } as const;
 
 export const NOMBRES_NIVEL = {
+  nada: "Nada",
   poco: "Poco",
   bastante: "Bastante",
   mucho: "Mucho",

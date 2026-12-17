@@ -61,9 +61,9 @@ function leerObjetivo(valor: unknown): ResumenObjetivo | null {
     if (!esConteo(cuenta)) return null;
     cuentas[nivel] = cuenta;
   }
-  const { poco, bastante, mucho } = cuentas;
-  if (poco === undefined || bastante === undefined || mucho === undefined) return null;
-  return { texto, opcional, poco, bastante, mucho, sinResponder };
+  const { nada, poco, bastante, mucho } = cuentas;
+  if (nada === undefined || poco === undefined || bastante === undefined || mucho === undefined) return null;
+  return { texto, opcional, nada, poco, bastante, mucho, sinResponder };
 }
 
 function leerTextos(valor: unknown): Record<CampoTexto, string[]> | null {

@@ -33,7 +33,8 @@ export function esObjetivoOpcional(objetivo: string): boolean {
   return OBJETIVOS_OPCIONALES.has(objetivo);
 }
 
-export const NIVELES = ["poco", "bastante", "mucho"] as const;
+/** De menos a mas. Las respuestas guardadas con los tres niveles antiguos siguen siendo validas. */
+export const NIVELES = ["nada", "poco", "bastante", "mucho"] as const;
 export type Nivel = (typeof NIVELES)[number];
 
 export const VALORACION_MIN = 1;

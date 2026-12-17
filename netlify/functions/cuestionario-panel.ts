@@ -77,6 +77,7 @@ function resumir(respuestas: readonly RespuestaCuestionario[]): ResumenPanel {
     const fila: ResumenObjetivo = {
       texto,
       opcional: esObjetivoOpcional(texto),
+      nada: 0,
       poco: 0,
       bastante: 0,
       mucho: 0,
