@@ -9,17 +9,16 @@ interface DefinicionObjetivo {
   readonly opcional: boolean;
 }
 
-/** Objetivos del trimestre 2026 T4. Unico sitio donde se decide cuales son opcionales. */
+/**
+ * Objetivos del trimestre 2026 T4 (equipo Silverback). Unico sitio donde se decide
+ * cuales son opcionales; ahora todos son obligatorios.
+ */
 const DEFINICION_OBJETIVOS: readonly DefinicionObjetivo[] = [
-  {
-    texto:
-      "Trabajar las posiciones de halterofilia sin fatiga: RMs o, al menos, la sensación de mover los pesos anteriores",
-    opcional: true,
-  },
-  { texto: "Eficiencia en el CTB o butterfly (los que estabais empezando)", opcional: false },
-  { texto: "Tiradas largas de TTB", opcional: false },
-  { texto: "Mejorar el 5RM en básicos", opcional: false },
-  { texto: "Tiradas largas de carrera en zona 2/3", opcional: false },
+  { texto: "Halterofilia: tus RMs", opcional: false },
+  { texto: "Halterofilia: sentirte más cómodo con los pesos que ya movías", opcional: false },
+  { texto: "Chest to Bar: eficiencia", opcional: false },
+  { texto: "Toes to Bar: tiradas largas", opcional: false },
+  { texto: "Carrera: base aeróbica (un día a la semana en Z2-Z3)", opcional: false },
 ];
 
 /** Textos de los objetivos, en orden. */

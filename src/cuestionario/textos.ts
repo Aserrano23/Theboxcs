@@ -15,7 +15,7 @@ export const PREGUNTAS = {
   },
   objetivos: {
     enunciado: "¿Has notado que se ha trabajado?",
-    ayuda: "El primero es opcional; los demás son obligatorios.",
+    ayuda: "Toca una opción en cada objetivo.",
     quitar: "Quitar respuesta",
   },
   textos: {
